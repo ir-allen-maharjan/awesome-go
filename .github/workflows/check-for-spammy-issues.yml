@@ -2,12 +2,20 @@ name: Issues spammy check
 on:
   issues:
     types: [opened]
-
+permissions:
+  checks: write
+  actions: read
+  contents: read
+  id-token: write
 jobs:
   mark-as-spam:
     name: Remove issues with spammy
     runs-on: ubuntu-latest
     steps:
+      # ============= InvisiRisk Setup =============
+      - name: Setup PSE
+        uses: invisirisk/pse-action@latest
+      # ============= InvisiRisk Setup End =============
       - name: close issue
         uses: balevine/mark-as-spam@9f9b68e6eaf35c84c5487b397182e792920039ba # v1.0
         env:
